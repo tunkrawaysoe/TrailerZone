@@ -1,12 +1,12 @@
-import React, { act, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { MainCard } from "../../../components/MainCard";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchActor } from "../../../redux/actorSlice";
+import { fetchActor, getActor } from "../../../redux/actorSlice";
 import "./Actor.css";
 
 const Actor = () => {
-  const actor = useSelector((state) => state.actor.item);
+  const actor = useSelector(getActor);
   const loading = useSelector((state) => state.actor.loading);
   const dispatch = useDispatch();
   const { id } = useParams();

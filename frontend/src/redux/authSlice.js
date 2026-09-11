@@ -48,5 +48,6 @@ const authSlice = createSlice({
     }
 })
 
+export const getAccessToken = (state) => state.auth.accessToken;
 export const { loginSuccess, logOut } = authSlice.actions;
 export default authSlice.reducer;

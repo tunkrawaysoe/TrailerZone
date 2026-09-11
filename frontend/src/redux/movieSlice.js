@@ -48,5 +48,6 @@ export const moviesSlice = createSlice({
             })
     }
 })
-
+export const getMovies = (state) => state.movie.items;
+export const getMovie = (state) => state.movie.item;
 export default moviesSlice.reducer;

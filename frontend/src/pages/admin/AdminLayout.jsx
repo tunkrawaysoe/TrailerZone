@@ -1,13 +1,14 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { setSocketToken, socket } from "../../lib/socket.js";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
+import { getAccessToken } from "../../redux/authSlice.js";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import AdminNotification from "../../components/admin/AdminNotification.jsx";
 
 const AdminLayout = () => {
-  const accessToken = useSelector((state) => state.auth.accessToken);
+  const accessToken = useSelector(getAccessToken);
   const [notifications, setNotifications] = useState([]);
   useEffect(() => {
     if (!accessToken) return;

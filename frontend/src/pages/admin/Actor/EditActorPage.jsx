@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { fetchActor } from "../../../redux/actorSlice";
+import { fetchActor, getActor } from "../../../redux/actorSlice";
 import CreateAndEditActor from "../../../components/admin/CreateAndEditActor";
 import api from "../../../lib/axios";
 
@@ -9,7 +9,7 @@ const EditActorPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const actor = useSelector((state) => state.actor.item);
+  const actor = useSelector(getActor);
   const loading = useSelector((state) => state.actor.loading);
 
   const [form, setForm] = useState({

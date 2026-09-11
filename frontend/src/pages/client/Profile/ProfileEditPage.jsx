@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { getUser } from "../../../redux/userSlice";
 import api from "../../../lib/axios";
 
 const ProfileEditPage = () => {
-  const user = useSelector((state) => state.user.profile);
+  const user = useSelector(getUser);
   const navigate = useNavigate();
   const [form, setForm] = useState({
     name: user?.name || "",

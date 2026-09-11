@@ -1,11 +1,13 @@
 import { useDispatch, useSelector } from "react-redux";
-import { fetchWatchList } from "../../../redux/watchListSlice";
+import { fetchWatchList, getWatchList } from "../../../redux/watchListSlice";
 import api from "../../../lib/axios";
+import { getMovie } from "../../../redux/movieSlice";
+import { getAccessToken } from "../../../redux/authSlice";
 
 const MovieDetailsCard = ({ movieId }) => {
-  const movieDetails = useSelector((state) => state.movie.item);
-  const accessToken = useSelector((state) => state.auth.accessToken);
-  const watchlist = useSelector((state) => state.watchList.movies);
+  const movie = useSelector(getMovie);
+  const accessToken = useSelector(getAccessToken);
+  const watchlist = useSelector(getWatchList);
   const dispatch = useDispatch();
 
   const addedToWatchList = watchlist?.some(
@@ -15,12 +17,12 @@ const MovieDetailsCard = ({ movieId }) => {
   async function handleWatchList() {
     try {
       if (!addedToWatchList) {
-        await api.post(`/watchlist/${movieDetails.id}`);
+        await api.post(`/watchlist/${movie.id}`);
         dispatch(fetchWatchList(accessToken));
         return;
       }
 
-      await api.delete(`/watchlist/${movieDetails.id}`);
+      await api.delete(`/watchlist/${movie.id}`);
       dispatch(fetchWatchList(accessToken));
     } catch (error) {
       console.log(error.response?.data?.message || error.message);
@@ -30,16 +32,16 @@ const MovieDetailsCard = ({ movieId }) => {
     <>
       <section className="movie-details-container">
         <div className="details-image-card">
-          <img src={movieDetails.posterUrl} />
+          <img src={movie.posterUrl} />
         </div>
         <div className="movie-details">
-          <h1>{movieDetails.title}</h1>
+          <h1>{movie.title}</h1>
           <div className="movie-meta">
-            {movieDetails.genres?.map((genre) => (
+            {movie.genres?.map((genre) => (
               <span key={genre.id}>{genre.name}</span>
             ))}
           </div>
-          <p className="overview">{movieDetails.description}</p>
+          <p className="overview">{movie.description}</p>
 
           <div className="buttons">
             <button

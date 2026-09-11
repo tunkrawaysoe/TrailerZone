@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchMovies } from "../../../redux/movieSlice";
+import { fetchMovies, getMovies } from "../../../redux/movieSlice";
 import { useNavigate } from "react-router-dom";
 import "./AdminMoviesPage.css";
 import api from "../../../lib/axios";
 
 export default function AdminMoviesPage() {
-  const movies = useSelector((state) => state.movie.items);
+  const movies = useSelector(getMovies);
   const loading = useSelector((state) => state.movie.loading);
   const dispatch = useDispatch();
   const navigate = useNavigate();

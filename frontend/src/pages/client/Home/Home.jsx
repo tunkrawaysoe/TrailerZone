@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import MovieSection from "../../../components/MovieCardSection";
 import MainCardSection from "../../../components/MainCardSection";
 import Hero from "./Hero";
-import "./Home.css";
 import api from "../../../lib/axios";
+import "./Home.css";
 
 export default function Home() {
   const [popularMovies, setPopularMovies] = useState([]);

@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUsers, removeUser } from "../../../redux/userSlice";
+import { fetchUsers, getUsers, removeUser } from "../../../redux/userSlice";
 import "./AdminUsersPage.css";
 import api from "../../../lib/axios";
 const AdminUsersPage = () => {
-  const users = useSelector((state) => state.user.items);
+  const users = useSelector(getUsers);
   const loading = useSelector((state) => state.user.loading);
   const dispatch = useDispatch();
   useEffect(() => {

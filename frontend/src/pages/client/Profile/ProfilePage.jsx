@@ -1,14 +1,14 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { clearProfile, fetchUser } from "../../../redux/userSlice";
-import "./ProfilePage.css";
-import { logOut } from "../../../redux/authSlice";
+import { clearProfile, fetchUser, getUser } from "../../../redux/userSlice";
+import { getAccessToken, logOut } from "../../../redux/authSlice";
 import { useNavigate } from "react-router-dom";
 import api from "../../../lib/axios";
+import "./ProfilePage.css";
 
 const ProfilePage = () => {
-  const accessToken = useSelector((state) => state.auth.accessToken);
-  const user = useSelector((state) => state.user.profile);
+  const accessToken = useSelector(getAccessToken);
+  const user = useSelector(getUser);
   const loading = useSelector((state) => state.user.loading);
   const dispatch = useDispatch();
   const navigate = useNavigate();

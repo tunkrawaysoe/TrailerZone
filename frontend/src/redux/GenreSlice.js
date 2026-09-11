@@ -34,5 +34,6 @@ const genreSlice = createSlice({
             })
     }
 })
+export const getGenres = (state) => state.genre.items; 
 export const { removeGenre } = genreSlice.actions;
 export default genreSlice.reducer;

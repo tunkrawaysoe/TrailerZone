@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import GenreForm from "../../../components/admin/GenreForm";
 import api from "../../../lib/axios";
+import { getGenres } from "../../../redux/GenreSlice";
 
 const GenreEditPage = () => {
   const [form, setForm] = useState({
@@ -10,7 +11,7 @@ const GenreEditPage = () => {
   });
   const { id } = useParams();
   const navigate = useNavigate();
-  const genres = useSelector((state) => state.genre.items);
+  const genres = useSelector(getGenres);
   const genreToEdit = genres.find((genre) => genre.id === Number(id));
 
   async function editGenre(e) {

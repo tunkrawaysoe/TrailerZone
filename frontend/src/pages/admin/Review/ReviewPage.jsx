@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import api from "../../../lib/axios";
 import "./ReviewPage.css";
 
@@ -18,7 +18,7 @@ const ReviewPage = () => {
       console.error(error.response?.data?.message || error.message);
     }
   }
-
+ 
   useEffect(() => {
     async function getReviews() {
       try {

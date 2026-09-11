@@ -1,5 +1,4 @@
 import dotenv from "dotenv";
-dotenv.config();
 import express from "express";
 import http from 'http';
 import cors from 'cors';
@@ -16,6 +15,7 @@ import genreRoutes from './routes/genre.route.js'
 import reviewRoutes from './routes/reviews.route.js'
 import { socketAuth } from "./middlewares/socketAuth.middleware.js";
 import { socketServer } from "./lib/socket.js";
+dotenv.config();
 
 const app = express();
 const httpServer = http.createServer(app);

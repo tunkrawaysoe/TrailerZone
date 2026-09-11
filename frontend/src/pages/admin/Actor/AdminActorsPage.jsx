@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchActors, removeActor } from "../../../redux/actorSlice";
-import { useNavigate } from "react-router-dom";
+import { fetchActors, getActors, removeActor } from "../../../redux/actorSlice";
 import PersonTable from "../../../components/admin/PersonTable";
 import api from "../../../lib/axios";
 
 const AdminActorsPage = () => {
-  const actors = useSelector((state) => state.actor.items);
+  const actors = useSelector(getActors);
   const loading = useSelector((state) => state.actor.loading);
   const dispatch = useDispatch();
   

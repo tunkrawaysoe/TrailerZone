@@ -34,5 +34,7 @@ const directorSlice = createSlice({
             })
     }
 })
+
+export const getDirectors = (state) => state.director.items;
 export const { removeDirector } = directorSlice.actions;
 export default directorSlice.reducer;

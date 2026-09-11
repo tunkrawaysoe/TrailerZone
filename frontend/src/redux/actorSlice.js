@@ -50,5 +50,7 @@ const actorSlice = createSlice({
     }
 
 })
+export const getActors = (state) => state.actor.items;
+export const getActor = (state) => state.actor.item;
 export const { removeActor } = actorSlice.actions;
 export default actorSlice.reducer;

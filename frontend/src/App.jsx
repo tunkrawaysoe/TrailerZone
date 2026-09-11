@@ -28,10 +28,10 @@ import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchWatchList } from "./redux/watchListSlice";
-import { fetchRefreshToken } from "./redux/authSlice";
+import { fetchRefreshToken, getAccessToken } from "./redux/authSlice";
 
 function App() {
-  const accessToken = useSelector((state) => state.auth.accessToken);
+  const accessToken = useSelector(getAccessToken);
   const dispatch = useDispatch();
 
   useEffect(() => {

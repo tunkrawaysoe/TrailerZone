@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { fetchDirectors, removeDirector } from "../../../redux/directorSlice";
+import { fetchDirectors, getDirectors, removeDirector } from "../../../redux/directorSlice";
 import PersonTable from "../../../components/admin/PersonTable";
 import api from "../../../lib/axios";
 
 const DirectorPage = () => {
-  const directors = useSelector((state) => state.director.items);
+  const directors = useSelector(getDirectors);
   const loading = useSelector((state) => state.director.loading);
   const dispatch = useDispatch();
 

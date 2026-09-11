@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { fetchGenres, removeGenre } from "../../../redux/GenreSlice";
+import { fetchGenres, getGenres, removeGenre } from "../../../redux/GenreSlice";
 import api from "../../../lib/axios";
 import "./GenrePage.css";
 
 const GenrePage = () => {
-  const genres = useSelector((state) => state.genre.items);
+  const genres = useSelector(getGenres);
   const loading = useSelector((state) => state.genre.loading);
 
   const dispatch = useDispatch();

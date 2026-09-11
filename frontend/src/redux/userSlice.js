@@ -66,5 +66,7 @@ export const userSlice = createSlice({
     },
 
 })
+export const getUsers = (state) => state.user.items;
+export const getUser = (state) => state.user.profile;
 export const { removeUser, clearProfile } = userSlice.actions;
 export default userSlice.reducer;

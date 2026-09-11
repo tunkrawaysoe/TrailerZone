@@ -1,8 +1,9 @@
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
+import { getMovies } from "../../../redux/movieSlice";
 
 export default function Hero() {
-  const movies = useSelector((state) => state.movie.items);
+  const movies = useSelector(getMovies);
   const [index, setIndex] = useState(0);
   const heroMovies = movies.slice(0, 5);
   const movie = heroMovies[index];
@@ -10,7 +11,7 @@ export default function Hero() {
   useEffect(() => {
     if (!heroMovies.length) return;
     const timer = setInterval(() => {
-      setIndex((prev) => (prev === heroMovies.length - 1 ? 0 : prev + 1));
+      setIndex((prevIndex) => (prevIndex === heroMovies.length - 1 ? 0 : prevIndex + 1));
     }, 7000);
 
     return () => clearInterval(timer);

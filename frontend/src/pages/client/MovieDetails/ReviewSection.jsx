@@ -3,11 +3,12 @@ import { useSelector } from "react-redux";
 import { setSocketToken, socket } from "../../../lib/socket.js";
 import { useEffect } from "react";
 import api from "../../../lib/axios.js";
+import { getAccessToken } from "../../../redux/authSlice.js";
 
 const ReviewSection = ({ reviews, movieId, getReviews, userReviewed }) => {
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
-  const accessToken = useSelector((state) => state.auth.accessToken);
+  const accessToken = useSelector(getAccessToken);
 
   async function addReview(e) {
     e.preventDefault();

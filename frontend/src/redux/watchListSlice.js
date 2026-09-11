@@ -37,5 +37,5 @@ const watchlistSlice = createSlice({
             })
     }
 })
-
+export const getWatchList = (state) => state.watchList.movies;
 export default watchlistSlice.reducer;

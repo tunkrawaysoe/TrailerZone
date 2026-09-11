@@ -1,10 +1,11 @@
-import React from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { getMovie } from "../../../redux/movieSlice";
 
 const ActorCard = () => {
-  const movieDetails = useSelector((state) => state.movie.item);
-  const casts = movieDetails.actors || [];
+  const movie = useSelector(getMovie);
+  const casts = movie.actors || [];
+
   return (
     <>
       <div className="header">

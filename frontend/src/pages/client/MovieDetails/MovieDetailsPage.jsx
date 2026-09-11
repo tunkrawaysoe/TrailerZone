@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { fetchMovie } from "../../../redux/movieSlice";
 import ActorCard from "./ActorCard";
 import ReviewSection from "./ReviewSection";
 import TrailerSection from "./TrailerSection";
 import MovieDetailsCard from "./MovieDetailsCard";
 import MovieSection from "../../../components/MovieCardSection";
-import "./MovieDetails.css";
 import api from "../../../lib/axios";
+import "./MovieDetails.css";
 
 const MovieDetails = () => {
   const [similarMovies, setSimilarMovies] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [trailers, setTrailers] = useState([]);
   const [userReviewed, setUserReviewed] = useState(false);
-  const dispatch = useDispatch();
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   async function getReviews() {
     try {
