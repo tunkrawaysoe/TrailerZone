@@ -15,6 +15,8 @@ import genreRoutes from './routes/genre.route.js'
 import reviewRoutes from './routes/reviews.route.js'
 import { socketAuth } from "./middlewares/socketAuth.middleware.js";
 import { socketServer } from "./lib/socket.js";
+import ROLES from "./lib/userRoles.js";
+
 dotenv.config();
 
 const app = express();
@@ -22,9 +24,20 @@ const httpServer = http.createServer(app);
 
 app.use(cookieParser());
 app.use(express.json());
+
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5500",
+];
+
 app.use(
     cors({
-        origin: "http://localhost:5173",
+        origin(origin, callback) {
+            if (!origin || allowedOrigins.includes(origin)) {
+                return callback(null, true);
+            }
+            return callback(new Error("Not allowed by CORS"));
+        },
         credentials: true,
     })
 );
@@ -54,7 +67,7 @@ io.use(socketAuth);
 
 io.on("connection", (socket) => {
     console.log("Socket connected:", socket.user);
-    if (socket.user.roles.includes(2001)) {
+    if (socket.user.roles.includes(ROLES.ADMIN)) {
         socket.join("admins");
         console.log(`User ${socket.user.id} joined admins room`);
     }

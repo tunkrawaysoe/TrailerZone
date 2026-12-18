@@ -525,3 +525,109 @@ export const deleteUser = async (req, res) => {
         });
     }
 };
+
+export const getUserRoles = async (req, res) => {
+    try {
+        const roles = await prisma.role.findMany({
+            select: {
+                id: true,
+                name: true,
+            },
+        });
+
+        return res.json(roles);
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: "Failed to fetch roles" });
+    }
+};
+
+
+export const assignRoleToUser = async (req, res) => {
+    try {
+        const userId = Number(req.params.userId);
+        const { roleIds } = req.body;
+
+        if (!Number.isInteger(userId) || userId <= 0) {
+            return res.status(400).json({
+                message: "Invalid user ID"
+            });
+        }
+
+        if (!Array.isArray(roleIds) || roleIds.length === 0) {
+            return res.status(400).json({
+                message: "Please select at least one role."
+            });
+        }
+        
+        if (roleIds.some(id => !Number.isInteger(id) || id <= 0)) {
+            return res.status(400).json({
+                message: "Invalid role ID"
+            });
+        }
+
+        if (new Set(roleIds).size !== roleIds.length) {
+            return res.status(400).json({
+                message: "Duplicate role IDs"
+            });
+        }
+
+        const user = await prisma.user.findUnique({
+            where: {
+                id: userId
+            },
+            select: {
+                id: true
+            }
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        const existingRoles = await prisma.role.findMany({
+            where: {
+                id: {
+                    in: roleIds
+                }
+            },
+            select: {
+                id: true
+            }
+        });
+
+        if (existingRoles.length !== roleIds.length) {
+            return res.status(400).json({
+                message: "One or more roles do not exist"
+            });
+        }
+
+        await prisma.$transaction([
+            prisma.userRole.deleteMany({
+                where: {
+                    userId
+                }
+            }),
+
+            prisma.userRole.createMany({
+                data: roleIds.map(roleId => ({
+                    userId,
+                    roleId
+                }))
+            })
+        ]);
+
+        return res.status(200).json({
+            message: "Roles assigned successfully"
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+};
