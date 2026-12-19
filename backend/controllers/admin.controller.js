@@ -143,7 +143,7 @@ export const createMovie = async (req, res) => {
 
 export const updateMovie = async (req, res) => {
     try {
-        const movieId = Number(req.params.id);
+        const movieId = Number(req.params.movieId);
 
         if (isNaN(movieId)) {
             return res.status(400).json({
@@ -269,7 +269,7 @@ export const updateMovie = async (req, res) => {
 };
 
 export const deleteMovie = async (req, res) => {
-    const movieId = Number(req.params.id);
+    const movieId = Number(req.params.movieId);
     if (isNaN(movieId)) {
         return res.status(400).json({
             message: "Invalid movie id",
@@ -393,7 +393,7 @@ export const addActorToMovie = async (req, res) => {
 };
 
 export const addDirectorToMovie = async (req, res) => {
-    const movieId = Number(req.params.id);
+    const movieId = Number(req.params.movieId);
     const directorId = Number(req.body.directorId);
     if (isNaN(movieId)) {
         return res.status(400).json({
@@ -490,7 +490,7 @@ export const getAllUsers = async (req, res) => {
 };
 
 export const deleteUser = async (req, res) => {
-    const userId = Number(req.params.id);
+    const userId = Number(req.params.userId);
 
     if (isNaN(userId)) {
         return res.status(400).json({
@@ -559,7 +559,7 @@ export const assignRoleToUser = async (req, res) => {
                 message: "Please select at least one role."
             });
         }
-        
+
         if (roleIds.some(id => !Number.isInteger(id) || id <= 0)) {
             return res.status(400).json({
                 message: "Invalid role ID"

@@ -16,7 +16,7 @@ router.get('/:movieId/trailer', getMovieTrailers);
 router.get('/:id/similar', getSimilarMovies);
 router.get('/:id/status', getMovieStatus);
 
-router.patch('/review/:id', authenticate, ownsReview, updateReview);
-router.delete('/review/:id', authenticate, ownsReview, deleteReview);
+router.patch('/review/:reviewId', authenticate, ownsReview, updateReview);
+router.delete('/review/:reviewId', authenticate, ownsReview, deleteReview);
 
 export default router;

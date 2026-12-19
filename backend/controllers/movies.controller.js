@@ -261,14 +261,9 @@ export const reviewMovie = async (req, res) => {
 };
 
 export const updateReview = async (req, res) => {
-    const reviewId = Number(req.params.id);
+    const reviewId = Number(req.params.reviewId);
     const { rating, comment } = req.body
 
-    if (isNaN(reviewId)) {
-        return res.status(400).json({
-            message: "Invalid review id"
-        });
-    }
     try {
         const updatedReview = await prisma.review.update({
             where: {
@@ -298,7 +293,7 @@ export const updateReview = async (req, res) => {
 };
 
 export const deleteReview = async (req, res) => {
-    const reviewId = Number(req.params.id);
+    const reviewId = Number(req.params.reviewId);
 
     try {
         await prisma.review.delete({
