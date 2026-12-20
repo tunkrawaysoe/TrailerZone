@@ -32,14 +32,12 @@ const AuthForm = ({ type }) => {
 
     try {
       const endpoint = isRegister ? "/auth/register" : "/auth/login";
-
       const response = await api.post(endpoint, form);
-
       const data = response.data;
 
       dispatch(
         loginSuccess({
-          accessToken: data.accesstoken,
+          accessToken: data.accessToken,
           user: data.user,
         }),
       );

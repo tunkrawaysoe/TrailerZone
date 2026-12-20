@@ -1,15 +1,12 @@
-import React from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 export default function Navbar() {
-  const accessToken = useSelector((state) => state.auth.accessToken);
   const user = useSelector((state) => state.auth.user);
 
   return (
     <header>
       <nav className="navbar">
-
         <Link to="/" className="logo">
           <h1>MovieHub</h1>
         </Link>
@@ -20,9 +17,7 @@ export default function Navbar() {
             placeholder="Search movies..."
             className="input-search"
           />
-          <button type="submit">
-            Search
-          </button>
+          <button type="submit">Search</button>
         </form>
 
         <ul className="nav-links">
@@ -30,16 +25,14 @@ export default function Navbar() {
             <Link to="/">Home</Link>
           </li>
 
-          {accessToken && (
+          {user && (
             <li>
-              <Link to="/watchLists">
-                Watchlist
-              </Link>
+              <Link to="/watchLists">Watchlist</Link>
             </li>
           )}
 
           <li>
-            {accessToken ? (
+            {user ? (
               <Link to="/profile" className="profile-link">
                 {user?.profilePicture ? (
                   <img
@@ -60,7 +53,6 @@ export default function Navbar() {
             )}
           </li>
         </ul>
-
       </nav>
     </header>
   );
