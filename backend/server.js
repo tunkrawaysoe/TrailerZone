@@ -64,7 +64,6 @@ const io = socketServer(httpServer);
 io.use(socketAuth);
 
 io.on("connection", (socket) => {
-    console.log("Socket connected:", socket.user);
     if (socket.user.roles.includes(ROLES.ADMIN)) {
         socket.join("admins");
         console.log(`User ${socket.user.id} joined admins room`);

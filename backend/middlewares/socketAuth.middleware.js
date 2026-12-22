@@ -3,8 +3,7 @@ import jwt from "jsonwebtoken";
 export const socketAuth = (socket, next) => {
     try {
         const accessToken = socket.handshake.auth.token;
-        console.log(accessToken);
-
+    
         if (!accessToken) {
             console.log("auth is required")
             return next(new Error("Authentication required"));

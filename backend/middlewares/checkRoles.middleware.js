@@ -1,5 +1,6 @@
 export default function authorize(...allowedRoles) {
     return (req, res, next) => {
+        console.log("hello")
         if (!req.user?.roles) {
             return res.status(401).json({
                 message: "Unauthorized"

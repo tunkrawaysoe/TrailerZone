@@ -1,0 +1,173 @@
+.assign-role-page {
+  min-height: 100vh;
+  color: #f8fafc;
+  padding: 32px 24px;
+}
+
+.assign-role-container {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.assign-role-header {
+  margin-bottom: 30px;
+}
+
+.assign-role-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.assign-role-header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.assign-role-form {
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.assign-role-form label,
+.assign-role-section h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.assign-role-user {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assign-role-user select {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+  outline: none;
+  font-size: 14px;
+}
+
+.assign-role-user select:focus {
+  border-color: #3b82f6;
+}
+
+.assign-role-section h2 {
+  margin-bottom: 16px;
+}
+
+.assign-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assign-role-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.assign-role-item:hover {
+  border-color: #64748b;
+}
+
+.assign-role-item-info p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.assign-role-item-info span {
+  display: block;
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.assign-role-item input {
+  width: 17px;
+  height: 17px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.assign-role-item input:disabled {
+  cursor: not-allowed;
+}
+
+.assign-role-selected {
+  border-top: 1px solid #334155;
+  padding-top: 20px;
+}
+
+.assign-role-selected p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.assign-role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assign-role-badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.assign-role-submit {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.assign-role-submit:hover {
+  background: #1d4ed8;
+}
+
+.assign-role-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .assign-role-page {
+    padding: 24px 16px;
+  }
+
+  .assign-role-form {
+    padding: 20px;
+  }
+
+  .assign-role-header h1 {
+    font-size: 22px;
+  }
+}

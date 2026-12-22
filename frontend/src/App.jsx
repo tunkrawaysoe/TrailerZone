@@ -29,6 +29,7 @@ import { Route, Routes } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchWatchList } from "./redux/watchListSlice";
 import { fetchRefreshToken, getAccessToken } from "./redux/authSlice";
+import AssignRole from "./pages/admin/AssignRoles/AssignRole";
 
 function App() {
   const accessToken = useSelector(getAccessToken);
@@ -68,6 +69,7 @@ function App() {
         <Route path="/admin/actors/:id/edit" element={<EditActorPage />} />
         <Route path="/admin/actors/create" element={<ActorCreatePage />} />
         <Route path="/admin/directors" element={<DirectorPage />} />
+        <Route path="/admin/assign-roles" element={<AssignRole />} />
         <Route
           path="/admin/directors/create"
           element={<DirectorCreatePage />}

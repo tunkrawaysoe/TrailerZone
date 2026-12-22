@@ -1,22 +1,32 @@
 import { useEffect, useState } from "react";
 import api from "../../../lib/axios";
 import "./Dashboard.css";
+import { useSelector } from "react-redux";
+import { getAccessToken } from "../../../redux/authSlice";
 
 export default function DashboardPage() {
   const [dashboard, setDashboard] = useState(null);
+  const accessToken = useSelector(getAccessToken);
 
   useEffect(() => {
     async function fetchDashboard() {
       try {
-        const response = await api.get("/admin/dashboard");
+        const response = await api.get("/admin/dashboard", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+
         setDashboard(response.data);
       } catch (error) {
         console.error(error.response?.data?.message || error.message);
       }
     }
 
-    fetchDashboard();
-  }, []);
+    if (accessToken) {
+      fetchDashboard();
+    }
+  }, [accessToken]);
 
   if (!dashboard) {
     return <h2 className="loading">Loading...</h2>;

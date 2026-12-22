@@ -6,12 +6,30 @@ const initialState = {
     loading: false,
 }
 
-export const fetchUsers = createAsyncThunk("user/fetchUsers",
-    async () => {
-        const response = await fetch("http://localhost:3000/admin/users");
-        return await response.json();
+export const fetchUsers = createAsyncThunk(
+    "user/fetchUsers",
+    async (_, { getState, rejectWithValue }) => {
+        try {
+            const accessToken = getState().auth.accessToken;
+
+            const response = await fetch("http://localhost:3000/admin/users", {
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                },
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return rejectWithValue(data.message);
+            }
+
+            return data;
+        } catch (error) {
+            return rejectWithValue(error.message);
+        }
     }
-)
+);
 
 export const fetchUser = createAsyncThunk(
     "user/profile",
