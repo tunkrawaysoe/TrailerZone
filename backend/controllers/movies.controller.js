@@ -199,42 +199,62 @@ export const getMovie = async (req, res) => {
 };
 
 
+
 export const reviewMovie = async (req, res) => {
     const movieId = Number(req.params.movieId);
     const userId = req.user.id;
-    const io = getIO();
     const { rating, comment } = req.body;
-    if (isNaN(movieId)) {
+
+    if (!Number.isInteger(movieId) || movieId <= 0) {
         return res.status(400).json({
             message: "Invalid movie id"
         });
     }
 
-    if (isNaN(userId)) {
+    if (!Number.isInteger(userId) || userId <= 0) {
         return res.status(400).json({
             message: "Invalid user id"
         });
     }
 
-    if (rating === undefined || !comment) {
+    if (rating === undefined || !comment?.trim()) {
         return res.status(400).json({
             message: "Rating and comment are required"
         });
     }
 
+    if (!Number.isInteger(rating) || rating < 1 || rating > 10) {
+        return res.status(400).json({
+            message: "Rating must be an integer between 1 and 10"
+        });
+    }
+
     try {
+        const movie = await prisma.movie.findUnique({
+            where: { id: movieId },
+            select: { id: true }
+        });
+
+        if (!movie) {
+            return res.status(404).json({
+                message: "Movie not found"
+            });
+        }
+
         await prisma.review.create({
             data: {
                 rating,
-                comment,
+                comment: comment.trim(),
                 movieId,
-                userId,
+                userId
             }
         });
 
+        const io = getIO();
+
         io.to("admins").emit("notification", {
             type: "NEW_REVIEW",
-            message: comment
+            message: comment.trim()
         });
 
         return res.status(201).json({
@@ -242,15 +262,17 @@ export const reviewMovie = async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error)
-        if (error.code === 'P2002') {
-            return res.status(400).json({
+        console.log(error);
+
+        if (error.code === "P2002") {
+            return res.status(409).json({
                 message: "You already reviewed this movie"
             });
         }
-        if (error.code === 'P2003') {
+
+        if (error.code === "P2003") {
             return res.status(400).json({
-                message: "Movie or user not found"
+                message: "Invalid movie or user"
             });
         }
 
@@ -259,6 +281,7 @@ export const reviewMovie = async (req, res) => {
         });
     }
 };
+
 
 export const updateReview = async (req, res) => {
     const reviewId = Number(req.params.reviewId);

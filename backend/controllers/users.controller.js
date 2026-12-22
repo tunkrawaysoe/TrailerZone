@@ -1,14 +1,8 @@
 import prisma from "../lib/prisma.js";
-import redis from "../lib/redis.js";
 
 export const getProfile = async (req, res) => {
-    const userId = req.user?.id;
+    const userId = req.user.id;
 
-    if (!userId) {
-        return res.status(401).json({
-            message: "Unauthorized"
-        });
-    }
     try {
         const user = await prisma.user.findUnique({
             where: {

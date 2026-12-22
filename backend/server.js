@@ -12,7 +12,6 @@ import actorRoutes from './routes/actors.route.js'
 import directorRoutes from './routes/directors.route.js'
 import adminRoutes from './routes/admin.route.js'
 import genreRoutes from './routes/genre.route.js'
-import reviewRoutes from './routes/reviews.route.js'
 import { socketAuth } from "./middlewares/socketAuth.middleware.js";
 import { socketServer } from "./lib/socket.js";
 import ROLES from "./lib/userRoles.js";
@@ -59,7 +58,6 @@ app.use('/actors', actorRoutes);
 app.use('/directors', directorRoutes);
 app.use('/genres', genreRoutes)
 app.use('/admin', adminRoutes)
-app.use('/reviews', reviewRoutes)
 
 const io = socketServer(httpServer);
 
